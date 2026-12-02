@@ -34,8 +34,6 @@ Once a day, Faviconda fetches a short list of its versions (`appcast.xml`) from 
 
 If a newer version is out, Faviconda offers it, with its release notes. Nothing is downloaded until you choose **Install Update**, unless you've ticked "Automatically download and install updates". The update is downloaded from GitHub and checked against Faviconda's signing key before it replaces the app.
 
-Version 1.0.2 and earlier check differently: one request to GitHub's API (`api.github.com`) for the newest version number, carrying nothing about you either. A newer version shows a banner with a link to download it.
-
 Turn it off in Settings > General and Faviconda never connects to the internet. **Check for Updates…** in the menus still checks once, when you choose it.
 
 ## Files It Reads
