@@ -23,16 +23,20 @@ Faviconda doesn't ask to control other apps, and doesn't use the camera, microph
 | **Icon guard** | While Faviconda is running | Watches Safari's icon folder for changes, and puts your icon file back if Safari overwrites it. You can turn it off in Settings. |
 | **Status check** | Every minute while the window is open | Reads Safari's cache to show whether each site is showing your icon. |
 | **Lost-icon log** | Every 30 seconds while Safari is open | Notes the moment a bookmark stops showing your icon, to help find the cause. You can turn it off in Settings. |
-| **Update check** | About once a day, if turned on (it is by default) | Asks GitHub for the version number of the newest Faviconda release, to show a banner when there is one. See below. |
+| **Update check** | About once a day, if turned on (it is by default) | Fetches the list of Faviconda versions from GitHub, to offer an update when there is one. See below. |
 | **The extension** | On every page you open in Safari | Checks the page's address against your sites. On a site you've customised, it points the page's icon links at your icon and blocks the site's own icon files. On any other site it does nothing more. |
 
 Faviconda stays running in the menu bar when its window is closed. macOS's App Nap is turned off for it, so it doesn't miss Safari quitting.
 
 ## The Update Check
 
-Once a day, Faviconda sends one request to GitHub (`api.github.com`) for the newest release of Faviconda. The request holds nothing about you or your sites: no account, no cookies, no identifier. GitHub sees your IP address, as any website would. If a newer version is out, the window shows a banner with a link to it. Nothing is downloaded until you click it, and the new version replaces the old one only when you open it.
+Once a day, Faviconda fetches a short list of its versions (`appcast.xml`) from the newest release on GitHub. It uses [Sparkle](https://sparkle-project.org), the standard updater for Mac apps outside the App Store. The request holds nothing about you or your sites: no account, no cookies, no identifier. Like any app, it says which version of Faviconda is asking, and GitHub sees your IP address, as any website would. Sparkle's optional system profile, which would send details about your Mac, is off.
 
-Turn it off in Settings > Updates and Faviconda never connects to the internet. **Check for Updates…** in the menus still checks once, when you choose it.
+If a newer version is out, Faviconda offers it, with its release notes. Nothing is downloaded until you choose **Install Update**, unless you've ticked "Automatically download and install updates". The update is downloaded from GitHub and checked against Faviconda's signing key before it replaces the app.
+
+Version 1.0.2 and earlier check differently: one request to GitHub's API (`api.github.com`) for the newest version number, carrying nothing about you either. A newer version shows a banner with a link to download it.
+
+Turn it off in Settings > General and Faviconda never connects to the internet. **Check for Updates…** in the menus still checks once, when you choose it.
 
 ## Files It Reads
 
@@ -72,7 +76,7 @@ The extension keeps its own files in its sandbox container (`~/Library/Container
 
 ## What It Never Does
 
-- Send anything about you, your sites or your browsing anywhere. The block rules work inside Safari, and the update check is the only request it makes.
+- Send anything about you, your sites or your browsing anywhere. The block rules work inside Safari, and the update check, and downloading an update you choose, are the only requests it makes.
 - Read or change anything on the pages you visit, other than the icon links of sites you've customised.
 - Change your bookmarks, History or any Safari setting.
 - Read files outside Safari's folder and its own.
