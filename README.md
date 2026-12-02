@@ -35,8 +35,6 @@ Faviconda works with files on your Mac. It has no accounts, analytics or crash r
 
 When a new version is out, Faviconda offers it with its release notes. Choose **Install Update** and it downloads, replaces your copy and reopens. Your sites and icons are kept.
 
-Version 1.0.2 and earlier show a banner instead: download the new version once and open it, and it updates itself from then on.
-
 ## Removing Faviconda
 
 1. Remove all your sites in Faviconda and click **Apply to Safari**, so Safari gets every site's own icon back.
