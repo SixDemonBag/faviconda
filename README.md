@@ -37,9 +37,15 @@ When a new version is out, Faviconda offers it with its release notes. Choose **
 
 ## Removing Faviconda
 
-1. Remove all your sites in Faviconda and click **Apply to Safari**, so Safari gets every site's own icon back.
-2. Quit Faviconda from its menu bar icon, and delete it from Applications.
-3. Delete `~/Library/Application Support/Favicons` and `~/Library/Containers/fyi.cole.safari-favicons.SafariExtension`.
+In Faviconda, open **Settings > Advanced** and choose **Uninstall Faviconda…**. It gives each site its original icon back, removes the Safari extension, and moves Faviconda and its settings, backups and logs to the Trash, showing each step as it goes. Afterwards, remove Faviconda from **System Settings > Privacy & Security > Full Disk Access**. Apps can't remove themselves from that list.
+
+The original icons come from the Install State Backup, the copy of Safari's icon cache made just before Faviconda first changed it. Without that backup, or without Full Disk Access, each site gets its own icon back from the web the next time Safari shows it.
+
+### By hand
+
+1. If Faviconda has Full Disk Access, remove all your sites and click **Apply to Safari**, so Safari gets every site's own icon back. Otherwise, your custom icons stay until Safari next refreshes each site's icon.
+2. Quit Faviconda from its menu bar icon, and move it from Applications to the Trash.
+3. Move `~/Library/Application Support/Favicons` and `~/Library/Containers/fyi.cole.safari-favicons.SafariExtension` to the Trash.
 4. Remove Faviconda from Full Disk Access in System Settings.
 
 ## Feedback
